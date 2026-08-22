@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>RetroMac</title>
+    <link>https://raw.githubusercontent.com/klotzbrocken/RetroMac/main/appcast.xml</link>
+    <description>Most recent changes with links to updates.</description>
+    <language>en</language>
+    <!--
+      2.2 is an INFORMATIONAL update on purpose. The old EdDSA signing key was lost, so 2.2
+      is signed with a NEW key whose public half only exists in 2.2+. Installs on 2.0/2.1
+      carry the OLD public key and would reject a normal (enclosure) 2.2 item, so instead we
+      show them a link to download 2.2 by hand — one time. Informational items have no
+      enclosure, so they need no signature. `belowVersion` scopes the nag to pre-2.2 installs;
+      once someone is on 2.2 (new key) they stop seeing it and normal auto-update resumes at
+      2.3. DO NOT add an <enclosure> here — it can't be signed with the lost key.
+    -->
+    <item>
+      <title>Version 2.6</title>
+      <pubDate>Thu, 06 Aug 2026 02:15:00 +0000</pubDate>
+      <sparkle:version>2.6</sparkle:version>
+      <sparkle:shortVersionString>2.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 2.6 &mdash; Windows Me joins the family</h2>
+        <ul>
+          <li><b>Windows Me theme:</b> Millennium Edition &mdash; the brush-script Start-menu banner, a 4K-remastered wallpaper, an authentic boot splash, Me shell icons (oval Recycle Bin, Media Player), and &ldquo;Windows Update&rdquo; atop the Start menu, with the full special-theme treatment (system tray, taskbar auto-hide, desktop pet).</li>
+          <li><b>Windows 7 Aero, rebuilt:</b> a proper glass Start menu with the account picture peeking over the top edge, a real translucent Aero taskbar, and an authentic notification area &mdash; a show-hidden-icons chevron, network and volume icons that open the matching macOS settings, and a two-line time/date clock.</li>
+          <li><b>100% themes:</b> the marker on the fully-realised themes is now a 100% badge shown after the theme name (Futurama counts too).</li>
+          <li><b>Flyout upgrades:</b> drag Quick Access tiles to reorder them in Edit mode, double-click the floating button to toggle your last theme, and the menu-bar Apple-logo cycle now includes the Futurama teal apple.</li>
+          <li><b>New shaders:</b> NLO VHS SP &mdash; a real single-pass NTSC comb-demodulation with authentic dot crawl and cross-colour &mdash; and CRT EasyMode, a clean, sharp mask-and-scanline CRT.</li>
+          <li><b>Fixes:</b> Windows 98/Me map Safari to the IE icon and show real Chrome/Firefox icons again; the Activate licence field is no longer white-on-white.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v2.6/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="6aHoQjBju17tgA+uqzcUgI7DlUkxNJAe1Drih0u+DxYzFJrsiNPpefEUFsqmXEOnXPyJRoiotEV/q6x7IRr7Cw=="
+        length="69152972"
+      />
+    </item>
+
+    <item>
+      <title>Version 2.5</title>
+      <pubDate>Tue, 28 Jul 2026 15:15:29 +0000</pubDate>
+      <sparkle:version>2.5</sparkle:version>
+      <sparkle:shortVersionString>2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 2.5 &mdash; Futurama joins the lineup</h2>
+        <ul>
+          <li><b>Futurama theme:</b> a Planet Express take on the desktop. The dock is the show&rsquo;s riveted metal girder &mdash; a pressure-gauge control panel on the left, a recessed glass shelf your icons rest on, and a grille end cap on the right &mdash; with a teal Bender-and-friends icon set, the Planet Express wallpaper, a teal Apple logo, and bold cel-shaded window outlines.</li>
+          <li><b>Restore system cursor:</b> a new button in Cursor settings puts the normal macOS pointer straight back if a themed cursor ever gets stuck, and RetroMac now recovers the cursor reliably on the next launch even if it was force-quit while a themed cursor was active.</li>
+          <li><b>Fix (all custom docks):</b> minimizing or restoring a window, or changing your pinned apps, now resizes the dock immediately instead of leaving it the wrong size until you moused over it.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v2.5/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="mxMJpynG/jEjgLnPANCZy44xHUDT3OLjbi6dC9fZ27RDRQDzLrmVYylkabLUbuM9a9zTstDpEjuQnm8PWFdEAg=="
+        length="67664025"
+      />
+    </item>
+
+    <item>
+      <title>Version 2.4</title>
+      <pubDate>Sun, 26 Jul 2026 09:43:45 +0000</pubDate>
+      <sparkle:version>2.4</sparkle:version>
+      <sparkle:shortVersionString>2.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 2.4 &mdash; NeXTSTEP joins the lineup</h2>
+        <ul>
+          <li><b>NeXTSTEP theme:</b> the full NeXT desktop, rebuilt natively &mdash; a vertical Workspace menu, a right-edge dock with a live clock/calendar and the Recycler, black title bars with the four-grey chiseled bevel, the MegaPixel wallpaper, and the NeXT cursor. Running apps float free on the workspace as draggable icons.</li>
+          <li><b>File Viewer:</b> the NeXT Workspace file browser is back &mdash; shelf drawers, a current-location path strip, a grid of your apps and TV streams, and the authentic left-side scroller. It opens on its own when the theme starts.</li>
+          <li><b>Change any dock icon:</b> right-click a dock or app tile and pick from 120 authentic NeXT &ldquo;Fleet&rdquo; icons or your own image, with a &ldquo;fill the whole tile&rdquo; option.</li>
+          <li><b>TV in themed windows:</b> the Classic Themed Window for TV streams now wears the NeXT window chrome too, alongside BeOS, Mac OS 9, Windows XP and System 6.</li>
+          <li><b>Stable theme identity:</b> renaming or duplicating a theme keeps its wallpaper, dock position and other settings; your existing settings migrate automatically.</li>
+          <li><b>Fixes:</b> bringing a running app back to the front from its NeXT icon now works reliably, and the System Tweaks and wallpaper restores round-trip correctly.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v2.4/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="cBPdeDNCkIC+ODU2bazIYl+u6WaXnQkvkxdJMRNelk7mufsEtdWtl5T+Rfn6fHdKvTih2E4htmUhlHMWkkiBDw=="
+        length="66842931"
+      />
+    </item>
+
+    <item>
+      <title>Version 2.2</title>
+      <pubDate>Sat, 18 Jul 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>2.2</sparkle:version>
+      <sparkle:shortVersionString>2.2</sparkle:shortVersionString>
+      <sparkle:informationalUpdate>
+        <sparkle:belowVersion>2.2</sparkle:belowVersion>
+      </sparkle:informationalUpdate>
+      <link>https://github.com/klotzbrocken/RetroMac/releases/latest</link>
+      <description><![CDATA[
+        <h2>RetroMac 2.2: please update manually, one time</h2>
+        <p>This release includes a technical change to how updates are delivered, so your
+           copy can&rsquo;t install it automatically. Please download 2.2 from the button
+           below and drag it into your Applications folder, just this once. After that,
+           automatic updates work as normal again.</p>
+        <ul>
+          <li><b>Authentic Mac System 6:</b> true 1-bit black &amp; white theme.</li>
+          <li><b>Warcraft I + II:</b> play them natively with your own game data.</li>
+          <li><b>Mac OS X boot animation</b> for the Mac OS X and Snow Leopard themes.</li>
+          <li>Clearer Pro unlocks and assorted polish.</li>
+        </ul>
+      ]]></description>
+    </item>
+    <item>
+      <title>Version 2.0</title>
+      <pubDate>Mon, 06 Jul 2026 14:49:55 +0000</pubDate>
+      <sparkle:version>2.0</sparkle:version>
+      <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 2.0 &mdash; themed mouse cursors for every OS</h2>
+        <ul>
+          <li><b>Themed mouse cursors:</b> each theme can replace your whole system cursor &mdash; the classic Mac pointer with its ticking wristwatch (System 6) or rotating spinner (System 9), the Mac OS X Aqua set with the spinning beach ball, Windows XP, and the retro Windows 3.1 pointers. Toggle it under Settings &#9656; Dock &#9656; &ldquo;Match cursor&rdquo;; your own cursor is captured and restored exactly when the theme goes off.</li>
+          <li><b>Windows XP cursor sizes:</b> pick Normal, Large or XL while the XP theme is active.</li>
+          <li><b>BeOS, unified:</b> &ldquo;BeOS&rdquo; and &ldquo;BeOS Classic&rdquo; are now one theme, with a Dock-style switch between the corner Deskbar and a regular dock.</li>
+          <li><b>Per-theme icon sizes:</b> the dock and desktop icon-size sliders are remembered per theme.</li>
+          <li><b>Setup Assistant:</b> opt in (on by default) to matching the macOS colour scheme and the themed cursor.</li>
+          <li><b>Fixes:</b> the menu-bar Apple logo resets when a theme (or the app) turns off, the System 6 Control Strip is fully opaque with a new boot splash, plus TV-Tube and Duke Nukem / GZDoom launch fixes.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v2.0/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="1pHPpRgSrtFyXEAv2luRZEcLuSh2cfUl0zpnocEQADkVyE8hdLLcs3JfmOxLw3XkH1XEOZTahVVqFc9LTtqLDA=="
+        length="71022091"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.7</title>
+      <pubDate>Sat, 05 Jul 2026 00:00:00 +0000</pubDate>
+      <sparkle:version>1.9.7</sparkle:version>
+      <sparkle:shortVersionString>1.9.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9.7 &mdash; two new Mac themes, a retro TV &amp; matching system looks</h2>
+        <ul>
+          <li><b>New theme &mdash; Mac OS 6 classic:</b> a black-and-white System 6 desktop with 1-bit icons, selectable 8&times;8 desktop patterns, Chicago/Geneva fonts, a Control Strip that can switch to a 2D Platinum dock, and monochrome app icons.</li>
+          <li><b>Mac OS 9 merged + Platinum widgets:</b> the old &ldquo;Mac OS 9.2&rdquo; is now a Platinum-dock option inside Mac OS 9 Classic; every Mac OS 9/6 desktop widget got a pixel-faithful Platinum title bar with working close/collapse/zoom.</li>
+          <li><b>TV Tube mode:</b> one click turns your streams into a floating retro TV &mdash; a free-standing TV in a window, or fullscreen on an external display with a downloadable bezel and the Joel GDV-NTSC shader; right-click to change channel, shader, bezel or TV set.</li>
+          <li><b>Themes match your Mac:</b> optional per-theme macOS appearance + accent (Graphite for Mac OS &hellip;) and a matching Terminal profile (DOS green, BeOS, Classic Mac); your originals are remembered and restored. A crown marks the special themes.</li>
+          <li><b>Real screensavers:</b> install Pipes, FlowerBox, Flying Toasters and Flurry as genuine macOS .saver modules.</li>
+          <li><b>More:</b> unified Mac dock icon sizes (desktop icons follow the size slider), Snow Leopard / Mountain Lion shown as &ldquo;Mac OS &hellip;&rdquo;, sturdier crash recovery, and many smaller fixes.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.7/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="h/IAHZVPmaUhU5lLRwzIyCuBB9yClk+WSOoS9EqcH56KnKkNfVOUykjCDxq9lZfocYV4UDlFoXwSiIQo/pSFBw=="
+        length="68410556"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.6</title>
+      <pubDate>Fri, 03 Jul 2026 09:16:55 +0000</pubDate>
+      <sparkle:version>1.9.6</sparkle:version>
+      <sparkle:shortVersionString>1.9.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9.6 &mdash; a meaner DOOM dock, a 60% smaller download &amp; fixes</h2>
+        <ul>
+          <li><b>DOOM theme, real firefights:</b> authentic muzzle-flash animations for every weapon, a Plasma bolt stream, rocket &amp; new BFG explosions, and charging Lost Souls that frag the Slayer if he shoots too late &mdash; he now only dies to demons or your mouse, with the full 6-frame fall.</li>
+          <li><b>60% smaller download:</b> an asset diet shrank the app from ~151 MB to ~61 MB &mdash; same themes, faster downloads and updates.</li>
+          <li><b>Skippable boot videos:</b> a click or key now skips the Windows XP / 98 / Mac boot sequences straight to the desktop.</li>
+          <li><b>External displays:</b> the retro menu-bar Apple logo sits correctly on extended monitors.</li>
+          <li><b>Magnification polish:</b> the running-app dot stays centred under its icon on the Mac OS X / Snow Leopard docks; Snow Leopard joins the special themes.</li>
+          <li><b>Respects your settings:</b> Retro Mode restores only what it hid (your own Dock auto-hide / hidden desktop icons stay), and the CRT Lite overlay sticks to one window per app.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.6/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="AzEyfc4/NIJTkFSFBnvwCo8exPxjA2JTc0ErtAzUQZ43utYI8hqv/l0m+g5ajQCb7YznNuZ6gan774pdb/NuDA=="
+        length="63039309"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.5</title>
+      <pubDate>Mon, 29 Jun 2026 13:03:59 +0000</pubDate>
+      <sparkle:version>1.9.5</sparkle:version>
+      <sparkle:shortVersionString>1.9.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9.5 &mdash; a new DOOM theme, a 24-hour clock &amp; lots of fixes</h2>
+        <ul>
+          <li><b>New theme &mdash; Maiks Favourite II (DOOM):</b> a pixel Doom Slayer patrols the dock (runs, switches weapons, fires, gets fragged) and blasts a Lost Soul that flies in. Hover him to frag him, click the DOOM logo tile to launch DOOM, plus a new &ldquo;Apple Hell&rdquo; menu-bar logo.</li>
+          <li><b>24-hour clock:</b> new option for the dock and deskbar clocks, plus a digital readout under the analog Clock widget that follows it.</li>
+          <li><b>Retro menu-bar Apple:</b> Rainbow, Aqua, Aqua Classic or the new Apple Hell logo &mdash; cycle it from the flyout, with per-theme defaults.</li>
+          <li><b>Reliability:</b> your real Dock reliably returns after turning a theme off and never peeks out beside the retro dock; Mac OS X / Snow Leopard magnification no longer reacts outside the dock; the floating launcher stays clickable beside a dock.</li>
+          <li><b>More:</b> corrected rocket / death sprites, CPU monitor wording fix, and a clearer privacy &amp; offline note in About.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.5/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="P0q/K6ucOj7tJFKu865t3DVYX5sSsm8nXmo/GmGlKUaAliLRXcUVSZVtnT+R7Z6QaBZDZ8fAoEDkowVebJptDQ=="
+        length="174247381"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.2</title>
+      <pubDate>Sat, 27 Jun 2026 15:57:59 +0000</pubDate>
+      <sparkle:version>1.9.2</sparkle:version>
+      <sparkle:shortVersionString>1.9.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9.2 &mdash; a retro menu-bar Apple, iPhone camera &amp; a smoother Dock</h2>
+        <ul>
+          <li><b>Retro menu-bar Apple:</b> cover the system Apple with the classic Rainbow, Aqua or Aqua Classic logo &mdash; cycle it from the flyout. Snow Leopard and Mac OS 9 pick fitting defaults.</li>
+          <li><b>iPhone as a camera:</b> use your iPhone (Continuity Camera) or any webcam as the CRT-shaded virtual camera &mdash; the source list updates live as devices connect.</li>
+          <li><b>Smoother Dock + Snow Leopard 3D:</b> fluid, real-Dock-style magnification, a corrected Snow Leopard 3D glass shelf, and no more background windows jumping to the front on a theme switch.</li>
+          <li><b>&ldquo;Dock only&rdquo; &amp; calmer themes:</b> Dock only restyles just the dock; the retro TV window and full-screen shader behave reliably, even across Spaces.</li>
+          <li><b>Dock Mode &amp; quick launcher:</b> show RetroMac in the Dock plus a floating button; one click switches themes and toggles the shader or camera.</li>
+          <li><b>More:</b> Windows 98/XP taskbar, shaders on every display, GDV-NTSC &ldquo;Retro Crisis&rdquo; shaders, softer phosphor masks, paste-able license field, and many fixes.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.2/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="VRsa+3rL83VUYutyxsrp7gtDDAKWc8yc75zBbGroCk523yH0Jv0W7Mc4KzW/spFB826wSFlBnH01iWEc3c40Bw=="
+        length="158729811"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.1.1</title>
+      <pubDate>Fri, 26 Jun 2026 06:59:41 +0000</pubDate>
+      <sparkle:version>1.9.1.1</sparkle:version>
+      <sparkle:shortVersionString>1.9.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9.1.1 &mdash; iPhone camera, a true &ldquo;Dock only&rdquo; &amp; lots of fixes</h2>
+        <ul>
+          <li><b>iPhone as a camera source:</b> pick your iPhone (Continuity Camera) or any webcam in Settings &#9656; Camera &amp; Streaming &mdash; the list updates live as devices connect, and the CRT shader runs on the feed.</li>
+          <li><b>&ldquo;Dock only&rdquo; really means dock only:</b> switching a theme with Dock only on no longer touches your wallpaper, desktop icons, widgets or boot splash, and won&rsquo;t start a full-screen shader.</li>
+          <li><b>Multi-monitor Lite shaders:</b> the lightweight (Lite) presets now appear on the display you select, not just the main one.</li>
+          <li><b>TV windows behave:</b> the retro TV window no longer borrows the last used theme&rsquo;s menu bar / chrome when no theme is active.</li>
+          <li><b>Tidier quick-access flyout:</b> the shader toggle and preset dropdown now stay correct after switching presets; active theme highlighted correctly; Settings/Quit are clean icons; floating launcher on by default.</li>
+          <li><b>Dock fixes:</b> clicking a Dock tile reliably brings a running app&rsquo;s window to the front; correct flyout &amp; Dock-Mode icons across themes; desktop-icon visibility now respects other apps.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.1.1/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="gknkn7YFePxlR1X/u96Vy/Kgie8J3pKEvFCOy5y2qeCSHcHo0H3dNKHlUPYnpEaycPeA4aZSmNfQBX1Rs0CsCg=="
+        length="158266709"
+      />
+    </item>
+    <item>
+      <title>Version 1.9.0</title>
+      <pubDate>Sat, 20 Jun 2026 13:38:59 +0000</pubDate>
+      <sparkle:version>1.9.0</sparkle:version>
+      <sparkle:shortVersionString>1.9.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.9 &mdash; Dock launcher, taskbar tabs &amp; shaders on every screen</h2>
+        <ul>
+          <li><b>Dock Mode &amp; quick launcher:</b> optionally show RetroMac in the Dock; click its icon for a slim launcher to switch themes and toggle the shader or virtual camera. Turn it on in Settings &#9656; Dock.</li>
+          <li><b>Authentic Windows taskbar:</b> Windows 98 and XP now show one elongated taskbar button per open window &mdash; click to minimize or restore, just like the real thing.</li>
+          <li><b>Shaders on all your displays:</b> the CRT shader now works on secondary monitors &mdash; &ldquo;All Displays&rdquo; lights up every screen, not just the main one.</li>
+          <li><b>New Retro Crisis shaders + fixes:</b> two GDV-NTSC &ldquo;Retro Crisis&rdquo; looks (Composite &amp; RGB), and the classic 98.js desktop apps (Notepad, Paint, Minesweeper&hellip;) work again.</li>
+          <li><b>Quick fix:</b> the Settings, Quit and Retro Mode icons in the menu could go missing on a dark desktop &mdash; they&rsquo;re back and reliable.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.9.0/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="FOAe2mY0Y54NG7nvGeGMCPYxba2EwK2QLNhnQ5ElRznFyxis8sZVkC+fmezo5UnvJTwRhKxmfwHMxqS4VcGhAQ=="
+        length="133940019"
+      />
+    </item>
+    <item>
+      <title>Version 1.8.2</title>
+      <pubDate>Mon, 15 Jun 2026 03:28:11 +0000</pubDate>
+      <sparkle:version>1.8.2</sparkle:version>
+      <sparkle:shortVersionString>1.8.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.8.2</h2>
+        <ul>
+          <li><b>Webcam lower-third fixes:</b> the on-screen name bar no longer flickers, the Late Night (Gold) / Newsroom style now follows your setting, and long names fit the bar.</li>
+          <li><b>Built-in diagnostics:</b> Settings &#9656; About &#9656; Diagnostics captures a log you can copy or save &mdash; making display, camera and dock issues much easier to track down.</li>
+          <li>Plus stability hardening: the system Dock reliably comes back after quitting, and assorted dock/window fixes.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.8.2/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="wazwi70iwG1Y3qJpDjeShEVkBf+/KWVN+sOC1YksPh5kG6tJcPe6t2mqUj6t4K2OIyiSw/HQOcBi66FQRzg5DA=="
+        length="133797162"
+      />
+    </item>
+    <item>
+      <title>Version 1.8.1</title>
+      <pubDate>Sat, 13 Jun 2026 02:01:53 +0000</pubDate>
+      <sparkle:version>1.8.1</sparkle:version>
+      <sparkle:shortVersionString>1.8.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.8 — new Special Themes, boot screens & screensavers</h2>
+        <ul>
+          <li><b>New Special Themes:</b> Windows 98 (with classic games and sheep.exe!), Windows XP, and Mac OS X with its glossy Aqua look &mdash; plus classic apps like Internet Explorer, Notepad and Paint.</li>
+          <li><b>Boot screens:</b> authentic startup videos when you switch to Windows XP, Windows 98 or Mac OS 9 &mdash; click to skip to the desktop.</li>
+          <li><b>Classic screensavers:</b> a per-theme saver (3D Pipes, FlowerBox, Flying Toasters, Flurry) &mdash; pick yours in Settings &#9656; Screensaver.</li>
+          <li><b>Smarter minimize</b> into the themed dock, new CPU Monitor &amp; Desktop Clock widgets, plus widget, dock and stability fixes throughout.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.8.1/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="oXybM04s6LPGny98DTDma4P+FNZpuFMtN1yD0k26QxsD/PDrDMEOQ2vG6pZIogCiIC7KKGyK4w1Hx9sz9IAXBQ=="
+        length="134043447"
+      />
+    </item>
+    <item>
+      <title>Version 1.8.0</title>
+      <pubDate>Thu, 11 Jun 2026 18:23:42 +0000</pubDate>
+      <sparkle:version>1.8.0</sparkle:version>
+      <sparkle:shortVersionString>1.8.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.8 — three new Special Themes, and even more retro vibes</h2>
+        <ul>
+          <li><b>New Special Themes — true to the originals:</b> Windows 98 (with classic games and sheep.exe!), Windows XP, and Mac OS X with its glossy Aqua look.</li>
+          <li><b>Surf the past:</b> under Windows XP and Windows 98 you can now browse the web with Internet Explorer &mdash; just like back in the day.</li>
+          <li><b>Smarter minimize:</b> windows now minimize into the right dock &mdash; the themed dock instead of the system Dock.</li>
+          <li><b>New widgets &amp; lots of polish:</b> fresh widgets like the CPU Monitor and Desktop Clock, plus stability improvements and a ton of detail work.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.8.0/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="cnDJn4fDKdmEZuDonOJePvOnGGWva/Vm1MdUg/6m6WFrRhHQtI6vVLGQ2dhoajlH6XtjK05Eozle1gX6LLJnCg=="
+        length="132433033"
+      />
+    </item>
+    <item>
+      <title>Version 1.7.3</title>
+      <pubDate>Mon, 08 Jun 2026 02:12:25 +0000</pubDate>
+      <sparkle:version>1.7.3</sparkle:version>
+      <sparkle:shortVersionString>1.7.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.7.3</h2>
+        <ul>
+          <li><b>Clock widget:</b> now remembers its last position and no longer jumps on screen when opened.</li>
+          <li><b>BeOS Classic:</b> drag the clock by its yellow tab again.</li>
+          <li><b>CPU widget:</b> opens directly at its saved spot &mdash; no more visible jump.</li>
+          <li><b>Dock right-click</b> now offers &ldquo;RetroMac Settings&rdquo; and &ldquo;Quit RetroMac&rdquo;.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.7.3/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="XIUG0fxLoV3/fqU9aUpH8ZxyJTKuWV9K/YWxzV6XKf9kQEnJB4O0cjHOPeyDioBxA8aKgkGDt0w4mZwKjVpvDA=="
+        length="128115510"
+      />
+    </item>
+    <item>
+      <title>Version 1.7.2</title>
+      <pubDate>Sun, 07 Jun 2026 12:47:43 +0000</pubDate>
+      <sparkle:version>1.7.2</sparkle:version>
+      <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.7.2</h2>
+        <ul>
+          <li><b>Clock widget:</b> a themed analog clock (BeOS, Mac OS 9, Windows XP, Maiks Favourite) — open it from the deskbar/taskbar clock or a desktop icon.</li>
+          <li><b>Maiks Favourite:</b> pixel-art macOS window chrome for the CPU widget, App Folder, Music (TV streams) folder and the Downloads dock fan.</li>
+          <li><b>Menu polish:</b> themes and shaders sorted alphabetically; a crown marks the special themes; the permission-free &ldquo;Lite&rdquo; shaders sit right under Free.</li>
+          <li><b>Stronger LCD Lite shader, clean start (nothing auto-activated), and numerous fixes.</b></li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.7.2/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="a7jBEw9cTZ/9b8sbQLOalYXKo3wze+H1EtULUNuPalIwpNjtZg8nywSJVkHZN2YQSYx0NgAuYcPRhUuljIC6BQ=="
+        length="128111434"
+      />
+    </item>
+    <item>
+      <title>Version 1.7.0</title>
+      <pubDate>Fri, 05 Jun 2026 14:46:34 +0000</pubDate>
+      <sparkle:version>1.7.0</sparkle:version>
+      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.7 — The big themes overhaul</h2>
+        <ul>
+          <li><b>Themes Overhaul — BeOS, Windows XP &amp; Mac OS 9:</b> a massive rework, as close to the originals as possible — including a native CPU widget and authentically styled windows in each theme.</li>
+          <li><b>New theme &ldquo;Maiks Favourite&rdquo;:</b> an animated Pac-Man dock and live previews of your running apps.</li>
+          <li><b>Webcam support stabilized:</b> more reliable virtual-camera toggling and retro effects.</li>
+          <li><b>Stability &amp; fixes:</b> numerous bug fixes and general stability improvements.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.7.0/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="eZJcOCYOyOu6Gz9bq4Xu/pfs7u0Qo+/RHxCy2k48hvLHXwc1D2KAg9miXLo0+h94924WlH/VywJ0RHMlCqV5AA=="
+        length="119486707"
+      />
+    </item>
+    <item>
+      <title>Version 1.3</title>
+      <pubDate>Mon, 26 May 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>1.3</sparkle:version>
+      <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.3</h2>
+        <ul>
+          <li>Dock auto-hide: reclaim screen space on 1080p monitors — dock slides in on mouse proximity</li>
+          <li>Freedoom: free Doom experience with native CRT shader (auto-download)</li>
+          <li>Quake 1 & 2 via RetroArch with CRT shader and WASD controls</li>
+          <li>Native PK3 shaders for Duke Nukem 3D and Shadow Warrior (zero input lag)</li>
+          <li>Removed all overlay-based game shaders — native engine shaders only</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.3/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="iGr9EeV2CcZmG8/AYtE2v3dzx/O3PdBqbLi+4kLNHxMyOBoUm5O+x+FSSMdV3HssauQeIxugKx7qFykIqqYHDw=="
+        length="33526978"
+      />
+    </item>
+    <item>
+      <title>Version 1.1</title>
+      <pubDate>Sat, 24 May 2026 17:53:00 +0000</pubDate>
+      <sparkle:version>1.1</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>RetroMac 1.1</h2>
+        <ul>
+          <li>Automatic updates via Sparkle</li>
+          <li>Fixed theme switching crash (BeOS to Snow Leopard)</li>
+          <li>Dynamic trash icon (empty/full state)</li>
+          <li>Improved Screen Recording permission onboarding</li>
+          <li>User-friendly error messages for missing permissions</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/klotzbrocken/RetroMac/releases/download/v1.1/RetroMac.dmg"
+        type="application/octet-stream"
+        sparkle:edSignature="KnYJhTzveJ62KlEowHElR0yvyjUtVVr3mudvHt+EDXYOaW+OYzhWN8JpddVoAEMLNHvink6SabNuPsro6FbLCw=="
+        length="27599247"
+      />
+    </item>
+  </channel>
+</rss>

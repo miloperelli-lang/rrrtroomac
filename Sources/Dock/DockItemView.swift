@@ -1,0 +1,332 @@
+import AppKit
+
+final class DockItemView: NSView {
+    let bundleID: String
+    private var iconImageView: NSImageView!
+    private var reflectionLayer: CALayer?
+    private var trackingArea: NSTrackingArea?
+    private var isHovered = false
+    private var indicatorLayer: CALayer?
+    // Indicator layout params, kept so the dot can be re-centred whenever the item is
+    // resized (magnification grows the frame; a one-shot position drifts off-centre).
+    private var indicatorSize: CGFloat = 0
+    private var indicatorOffset: CGFloat = 0
+    private var indicatorVertical = false
+    private var indicatorOnRight = false
+    // Actual layer dimensions (differ from indicatorSize for the oval "glow" style), so
+    // magnification re-centering keeps any indicator shape correct.
+    private var indicatorW: CGFloat = 0
+    private var indicatorH: CGFloat = 0
+    private var indicatorYOrigin: CGFloat = 0
+    private var previewTimer: Timer?
+
+    var onLeftClick: ((String) -> Void)?
+    var onRightClick: ((String, NSPoint) -> Void)?
+    var magnificationEnabled = false
+
+    init(bundleID: String, frame: NSRect) {
+        self.bundleID = bundleID
+        super.init(frame: frame)
+        wantsLayer = true
+        layer?.masksToBounds = false
+        setupIcon()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    private func setupIcon() {
+        iconImageView = NSImageView(frame: bounds.insetBy(dx: 2, dy: 2))
+        iconImageView.imageScaling = .scaleProportionallyUpOrDown
+        iconImageView.autoresizingMask = [.width, .height]
+        addSubview(iconImageView)
+    }
+
+    func updateIcon(_ image: NSImage) {
+        iconImageView.image = image
+    }
+
+    func updateTheme(_ theme: DockThemeConfig) {
+        if theme.isPixelated {
+            iconImageView.layer?.magnificationFilter = .nearest
+            iconImageView.layer?.minificationFilter = .nearest
+        } else {
+            iconImageView.layer?.magnificationFilter = .linear
+            iconImageView.layer?.minificationFilter = .linear
+        }
+        updateReflection(theme: theme)
+    }
+
+    private func updateReflection(theme: DockThemeConfig) {
+        reflectionLayer?.removeFromSuperlayer()
+        reflectionLayer = nil
+
+        // Vertical docks (left/right) drop the 3D floor entirely — no reflection.
+        guard theme.icon.reflectionEnabled, !theme.isVertical,
+              let image = iconImageView.image else { return }
+
+        let iconRect = iconImageView.frame
+        let reflectionHeight = iconRect.height * 0.45
+        let opacity = theme.icon.reflectionOpacity
+
+        // Create flipped + faded reflection image
+        let reflectionImage = NSImage(size: NSSize(width: iconRect.width, height: reflectionHeight))
+        reflectionImage.lockFocus()
+        let ctx = NSGraphicsContext.current!.cgContext
+        // Flip vertically
+        ctx.translateBy(x: 0, y: reflectionHeight)
+        ctx.scaleBy(x: 1, y: -1)
+        // Draw the icon scaled into the reflection area (show the bottom portion flipped)
+        image.draw(in: NSRect(x: 0, y: 0, width: iconRect.width, height: iconRect.height),
+                   from: .zero, operation: .sourceOver, fraction: 1.0)
+        reflectionImage.unlockFocus()
+
+        let refLayer = CALayer()
+        refLayer.contents = reflectionImage
+        refLayer.frame = CGRect(
+            x: iconRect.minX,
+            y: iconRect.minY - reflectionHeight + 2,
+            width: iconRect.width,
+            height: reflectionHeight
+        )
+        refLayer.opacity = Float(opacity)
+
+        // Gradient mask to fade reflection to transparent at the bottom
+        let maskLayer = CAGradientLayer()
+        maskLayer.frame = refLayer.bounds
+        maskLayer.colors = [NSColor.white.cgColor, NSColor.clear.cgColor]
+        maskLayer.startPoint = CGPoint(x: 0.5, y: 0)
+        maskLayer.endPoint = CGPoint(x: 0.5, y: 1)
+        refLayer.mask = maskLayer
+
+        layer?.insertSublayer(refLayer, at: 0)
+        self.reflectionLayer = refLayer
+    }
+
+    func setRunningIndicator(visible: Bool, theme: DockThemeConfig) {
+        indicatorLayer?.removeFromSuperlayer()
+        indicatorLayer = nil
+
+        guard visible else { return }
+
+        let dot = CALayer()
+        let sz = theme.indicator.size
+        let off = theme.indicator.offset
+        indicatorSize = sz
+        indicatorOffset = off
+        indicatorVertical = theme.isVertical
+        indicatorOnRight = theme.effectiveDockPosition == "right"
+        if theme.isVertical {
+            // Indicator sits on the SCREEN-EDGE side of the icon (left dock → left,
+            // right dock → right), matching the real Dock.
+            let onRight = theme.effectiveDockPosition == "right"
+            let x = onRight ? (bounds.width + off - sz) : (-off)
+            dot.frame = CGRect(
+                x: x,
+                y: (bounds.height - sz) / 2,
+                width: sz,
+                height: sz
+            )
+        } else {
+            dot.frame = CGRect(
+                x: (bounds.width - sz) / 2,
+                y: -off,
+                width: sz,
+                height: sz
+            )
+        }
+
+        indicatorW = dot.frame.width; indicatorH = dot.frame.height; indicatorYOrigin = dot.frame.origin.y
+
+        let color = NSColor.fromHex(theme.indicator.color)
+        if theme.indicator.style == "glow" {
+            // Snow Leopard running indicator: a soft, oval light-blue bloom at the icon's base
+            // (radial gradient → transparent edge = washed-out glow).
+            let glow = CAGradientLayer()
+            glow.type = .radial
+            glow.colors = [color.cgColor, color.withAlphaComponent(0).cgColor]
+            glow.locations = [0, 1]
+            glow.startPoint = CGPoint(x: 0.5, y: 0.5)
+            glow.endPoint = CGPoint(x: 1, y: 1)
+            let gw = sz * 3.4, gh = sz * 1.7   // oval: wider than tall
+            let frame: CGRect
+            if theme.isVertical {
+                let x = indicatorOnRight ? (bounds.width + off - gw) : (-off - gw + sz)
+                frame = CGRect(x: x, y: (bounds.height - gh) / 2, width: gw, height: gh)
+            } else {
+                frame = CGRect(x: (bounds.width - gw) / 2, y: -off - gh * 0.25, width: gw, height: gh)
+            }
+            glow.frame = frame
+            indicatorW = gw; indicatorH = gh; indicatorYOrigin = frame.origin.y
+            layer?.addSublayer(glow)
+            indicatorLayer = glow
+            return
+        }
+        if theme.indicator.style == "triangle" {
+            // Classic Mac OS X running indicator: a small solid triangle pointing
+            // toward the icon (up for bottom docks, sideways for vertical docks).
+            let tri = CAShapeLayer()
+            tri.frame = dot.frame
+            let p = CGMutablePath()
+            if theme.isVertical {
+                let pointRight = theme.effectiveDockPosition != "right"
+                if pointRight { p.move(to: CGPoint(x: sz, y: sz/2)); p.addLine(to: CGPoint(x: 0, y: 0)); p.addLine(to: CGPoint(x: 0, y: sz)) }
+                else          { p.move(to: CGPoint(x: 0, y: sz/2)); p.addLine(to: CGPoint(x: sz, y: 0)); p.addLine(to: CGPoint(x: sz, y: sz)) }
+            } else {
+                p.move(to: CGPoint(x: sz/2, y: sz)); p.addLine(to: CGPoint(x: 0, y: 0)); p.addLine(to: CGPoint(x: sz, y: 0))
+            }
+            p.closeSubpath()
+            tri.path = p
+            tri.fillColor = color.cgColor
+            layer?.addSublayer(tri)
+            indicatorLayer = tri
+            return
+        }
+        if theme.indicator.style == "square" {
+            dot.backgroundColor = color.cgColor
+        } else {
+            dot.backgroundColor = color.cgColor
+            dot.cornerRadius = sz / 2
+        }
+        layer?.addSublayer(dot)
+        indicatorLayer = dot
+    }
+
+    /// Keep the running dot centred when the item is resized (magnification effect) —
+    /// its frame was computed against the ORIGINAL bounds and would drift left otherwise.
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        guard let ind = indicatorLayer, indicatorW > 0 else { return }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        if indicatorVertical {
+            let x = indicatorOnRight ? (bounds.width + indicatorOffset - indicatorW) : (-indicatorOffset)
+            ind.frame = CGRect(x: x, y: (bounds.height - indicatorH) / 2, width: indicatorW, height: indicatorH)
+        } else {
+            ind.frame = CGRect(x: (bounds.width - indicatorW) / 2, y: indicatorYOrigin, width: indicatorW, height: indicatorH)
+        }
+        CATransaction.commit()
+    }
+
+    // MARK: - Tracking & Hover
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let ta = trackingArea { removeTrackingArea(ta) }
+        let ta = NSTrackingArea(
+            rect: bounds,
+            options: [.mouseEnteredAndExited, .activeAlways],
+            owner: self, userInfo: nil
+        )
+        addTrackingArea(ta)
+        trackingArea = ta
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        isHovered = true
+        // Skip individual hover when magnification handles scaling from DockView
+        guard !magnificationEnabled else {
+            if let tooltip = tooltipText() { self.toolTip = tooltip }
+            return
+        }
+        let theme = ThemeManager.shared.activeTheme?.config
+        let scale = theme?.icon.hoverScale ?? 1.15
+        let duration = theme?.icon.hoverAnimationDuration ?? 0.15
+        // The layer's anchor is the bottom-LEFT corner, so a plain scale grows up AND to
+        // the right. Recenter horizontally (shift left by half the growth) so the icon
+        // pops straight UP out of the dock, bottom edge anchored on the dock floor.
+        let isVertical = theme?.isVertical ?? false
+        let dx = isVertical ? 0 : -(scale - 1.0) * self.bounds.width / 2.0
+        // Raise above neighbours so the growth isn't occluded on one side.
+        self.layer?.zPosition = 10
+        NSAnimationContext.runAnimationGroup { ctx in
+            ctx.duration = duration
+            ctx.allowsImplicitAnimation = true
+            self.layer?.setAffineTransform(CGAffineTransform(translationX: dx, y: 0).scaledBy(x: scale, y: scale))
+        }
+
+        if let tooltip = tooltipText() {
+            self.toolTip = tooltip
+        }
+
+        // Pac-Man theme: hovering an icon releases a ghost that chases Pac-Man, and the
+        // icon also becomes a barrier that reverses whoever runs into it.
+        (self.superview as? DockView)?.spawnGhostNearItem(frame: self.frame)
+        (self.superview as? DockView)?.setHoverBarrier(bundleID: bundleID, frame: self.frame, active: true)
+
+        startWindowPreviewIfEligible()
+    }
+
+    /// After ~2s hovering a RUNNING app's icon (themes with windowPreview), show a small
+    /// pixelated snapshot of its front window above the dock.
+    private func startWindowPreviewIfEligible() {
+        previewTimer?.invalidate(); previewTimer = nil
+        let cfg = ThemeManager.shared.activeTheme?.config
+        guard cfg?.hasWindowPreview == true,
+              !bundleID.hasPrefix("__"),
+              AppLauncher.isRunning(bundleID: bundleID) else { return }
+        previewTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { [weak self] _ in
+            guard let self = self, let win = self.window else { return }
+            let screenRect = win.convertToScreen(self.convert(self.bounds, to: nil))
+            DockPreviewController.shared.show(for: self.bundleID, anchorScreenRect: screenRect)
+        }
+    }
+
+    private func cancelWindowPreview() {
+        previewTimer?.invalidate(); previewTimer = nil
+        DockPreviewController.shared.hide()
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        isHovered = false
+        cancelWindowPreview()
+        // Always lift the Pac-Man barrier, regardless of magnification state.
+        (self.superview as? DockView)?.setHoverBarrier(bundleID: bundleID, frame: self.frame, active: false)
+        guard !magnificationEnabled else { return }
+        let duration = ThemeManager.shared.activeTheme?.config.icon.hoverAnimationDuration ?? 0.15
+        NSAnimationContext.runAnimationGroup { ctx in
+            ctx.duration = duration
+            ctx.allowsImplicitAnimation = true
+            self.layer?.setAffineTransform(.identity)
+        } completionHandler: { [weak self] in
+            self?.layer?.zPosition = 0
+        }
+    }
+
+    func applyMagnification(scale: CGFloat, dx: CGFloat, dy: CGFloat) {
+        // Larger icons must render ABOVE their neighbours and the bar, otherwise the
+        // part that pops out of the dock is occluded and the icon looks like it stays in.
+        layer?.zPosition = scale
+        layer?.setAffineTransform(
+            CGAffineTransform(translationX: dx, y: dy).scaledBy(x: scale, y: scale)
+        )
+    }
+
+    func resetMagnification() {
+        layer?.zPosition = 0
+        layer?.setAffineTransform(.identity)
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func mouseDown(with event: NSEvent) {
+        cancelWindowPreview()
+        onLeftClick?(bundleID)
+    }
+
+    override func rightMouseDown(with event: NSEvent) {
+        let screenPoint = window?.convertPoint(toScreen: event.locationInWindow) ?? .zero
+        onRightClick?(bundleID, screenPoint)
+    }
+
+    private func tooltipText() -> String? {
+        if bundleID == "__trash__" { return "Trash" }
+        if let app = AppManager.shared.apps.first(where: { $0.bundleID == bundleID }) {
+            return app.displayName
+        }
+        if bundleID.hasPrefix("__folder__") {
+            return (bundleID.replacingOccurrences(of: "__folder__", with: "") as NSString).lastPathComponent
+        }
+        return bundleID
+    }
+}

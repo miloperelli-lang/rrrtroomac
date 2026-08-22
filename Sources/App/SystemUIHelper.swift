@@ -1,0 +1,200 @@
+import AppKit
+
+enum SystemUIHelper {
+    private static let defaults = UserDefaults.standard
+    private static let savedMenuBarAutoHideKey = "systemUI_originalMenuBarAutoHide"
+    private static let savedDockAutoHideKey = "systemUI_originalDockAutoHide"
+    private static let hasSavedStateKey = "systemUI_hasSavedState"
+
+    static func hideMenuBarAndDock() {
+        // Save original state if not already saved
+        if !defaults.bool(forKey: hasSavedStateKey) {
+            let menuBarAutoHide = readAppleScriptBool(
+                "tell application \"System Events\" to tell dock preferences to return autohide menu bar"
+            )
+            let dockAutoHide = readAppleScriptBool(
+                "tell application \"System Events\" to return the autohide of the dock preferences"
+            )
+            defaults.set(menuBarAutoHide, forKey: savedMenuBarAutoHideKey)
+            defaults.set(dockAutoHide, forKey: savedDockAutoHideKey)
+            defaults.set(true, forKey: hasSavedStateKey)
+            print("[SystemUI] Saved original state: menuBarAutoHide=\(menuBarAutoHide), dockAutoHide=\(dockAutoHide)")
+        }
+
+        let ok1 = runAppleScript("tell application \"System Events\" to tell dock preferences to set autohide menu bar to true")
+        let ok2 = runAppleScript("tell application \"System Events\" to set the autohide of the dock preferences to true")
+        if !ok1 { setMenuBarAutoHideViaDefaults(true) }
+        if !ok2 {
+            SystemBridge.shared.runDefaults(["write", "com.apple.dock", "autohide", "-bool", "true"])
+            SystemBridge.shared.killall("Dock")
+        }
+    }
+
+    static func showMenuBarAndDock() {
+        // Restore original values (or fall back to false)
+        let menuBarAutoHide = defaults.bool(forKey: savedMenuBarAutoHideKey)
+        let dockAutoHide = defaults.bool(forKey: savedDockAutoHideKey)
+
+        let ok1 = runAppleScript("tell application \"System Events\" to tell dock preferences to set autohide menu bar to \(menuBarAutoHide)")
+        let ok2 = runAppleScript("tell application \"System Events\" to set the autohide of the dock preferences to \(dockAutoHide)")
+        if !ok1 { setMenuBarAutoHideViaDefaults(menuBarAutoHide) }
+        if !ok2 {
+            SystemBridge.shared.runDefaults(["write", "com.apple.dock", "autohide", "-bool", dockAutoHide ? "true" : "false"])
+            SystemBridge.shared.killall("Dock")
+        }
+
+        // Clear saved state
+        defaults.removeObject(forKey: savedMenuBarAutoHideKey)
+        defaults.removeObject(forKey: savedDockAutoHideKey)
+        defaults.set(false, forKey: hasSavedStateKey)
+        print("[SystemUI] Restored original state: menuBarAutoHide=\(menuBarAutoHide), dockAutoHide=\(dockAutoHide)")
+    }
+
+    /// Restore system UI on launch if app crashed while UI was hidden
+    static func restoreIfNeeded() {
+        if defaults.bool(forKey: hasSavedStateKey) {
+            print("[SystemUI] Found unsaved state from previous session — restoring")
+            showMenuBarAndDock()
+        }
+    }
+
+    static func testAutomation() -> Bool {
+        runAppleScript("tell application \"System Events\" to return name of first process")
+    }
+
+    // MARK: - Menu Bar Auto-Hide
+
+    static func setMenuBarAutoHide(_ hide: Bool) {
+        // Primary: AppleScript via System Events (updates both preference and live state)
+        let success = runAppleScript(
+            "tell application \"System Events\" to tell dock preferences to set autohide menu bar to \(hide)"
+        )
+
+        if !success {
+            // Fallback when Automation permission is denied (TCC error -1743):
+            // Write the defaults key directly + notify the Dock via DistributedNotification
+            setMenuBarAutoHideViaDefaults(hide)
+        }
+
+        print("[SystemUI] Menu bar auto-hide: \(hide) (AppleScript: \(success ? "ok" : "fallback"))")
+    }
+
+    private static func setMenuBarAutoHideViaDefaults(_ hide: Bool) {
+        SystemBridge.shared.runDefaults(["write", "NSGlobalDomain", "_HIHideMenuBar", "-bool", hide ? "true" : "false"])
+
+        // Post the notification that the Dock listens to for menu bar state changes
+        DistributedNotificationCenter.default().postNotificationName(
+            NSNotification.Name("AppleInterfaceMenuBarHidingChangedNotification"),
+            object: nil,
+            userInfo: nil,
+            deliverImmediately: true
+        )
+    }
+
+    // MARK: - Dock Auto-Hide
+
+    static func setDockAutoHide(_ hide: Bool) {
+        let ok = runAppleScript("tell application \"System Events\" to set the autohide of the dock preferences to \(hide)")
+        if !ok {
+            SystemBridge.shared.runDefaults(["write", "com.apple.dock", "autohide", "-bool", hide ? "true" : "false"])
+            SystemBridge.shared.killall("Dock")
+        }
+        print("[SystemUI] Dock auto-hide: \(hide) (AppleScript: \(ok ? "ok" : "fallback"))")
+    }
+
+    // MARK: - Desktop Icons
+
+    private static let savedCreateDesktopKey = "systemUI_originalCreateDesktop"
+
+    static func setDesktopIconsHidden(_ hidden: Bool) {
+        let defaults = UserDefaults.standard
+        if hidden {
+            // Remember the user's current Finder state once, before we override it,
+            // so a 3rd-party "hide desktop icons" choice survives our restore.
+            if defaults.object(forKey: savedCreateDesktopKey) == nil {
+                defaults.set(readFinderShowsIcons(), forKey: savedCreateDesktopKey)
+                // Flush immediately so a Force Quit / crash can't lose the saved original —
+                // restoreDesktopIconsIfNeeded() needs it to put the desktop back on next launch.
+                defaults.synchronize()
+            }
+            writeFinderShowsIcons(false)   // icons hidden
+            restartFinder()
+        } else {
+            // Restore to whatever the user had BEFORE RetroMac hid them — not a hard
+            // "icons on". If we never hid them (no saved state), leave Finder alone so
+            // we don't undo a 3rd-party app that hid the desktop.
+            guard let original = defaults.object(forKey: savedCreateDesktopKey) as? Bool else { return }
+            writeFinderShowsIcons(original)
+            defaults.removeObject(forKey: savedCreateDesktopKey)
+            restartFinder()
+        }
+        print("[SystemUI] Desktop icons hidden: \(hidden)")
+    }
+
+    /// Crash / force-quit / uninstall recovery: if a previous session hid the desktop icons
+    /// but never restored them, the saved original survives — put the desktop back on launch.
+    /// Keyed on the saved original, so a 3rd-party "hide desktop icons" choice is respected
+    /// (we only ever undo what RetroMac itself hid). Call once at launch.
+    static func restoreDesktopIconsIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard let original = defaults.object(forKey: savedCreateDesktopKey) as? Bool else { return }
+        writeFinderShowsIcons(original)
+        defaults.removeObject(forKey: savedCreateDesktopKey)
+        defaults.synchronize()
+        restartFinder()
+        print("[SystemUI] Recovered desktop icons from previous session (shown=\(original))")
+    }
+
+    // MARK: - State readers (pre-flight: callers only hide what isn't already hidden,
+    // so restores never overwrite a deliberate user preference)
+
+    /// Whether the menu bar is already set to auto-hide (user preference).
+    static func isMenuBarAutoHidden() -> Bool {
+        let v = SystemBridge.shared.readDefault("NSGlobalDomain", "_HIHideMenuBar") ?? "0"
+        return (v as NSString).boolValue
+    }
+
+    /// Whether the system Dock is already set to auto-hide (user preference).
+    static func isDockAutoHidden() -> Bool {
+        let v = SystemBridge.shared.readDefault("com.apple.dock", "autohide") ?? "0"
+        return (v as NSString).boolValue
+    }
+
+    /// Whether Finder desktop icons are currently hidden.
+    static func areDesktopIconsHidden() -> Bool { !readFinderShowsIcons() }
+
+    /// Reads com.apple.finder CreateDesktop. Unset → true (Finder default: icons shown).
+    private static func readFinderShowsIcons() -> Bool {
+        let out = SystemBridge.shared.readDefault("com.apple.finder", "CreateDesktop") ?? ""
+        if out.isEmpty { return true }       // key unset → Finder shows icons
+        return (out as NSString).boolValue   // "1"/"true" → shown, "0"/"false" → hidden
+    }
+
+    private static func writeFinderShowsIcons(_ shown: Bool) {
+        SystemBridge.shared.runDefaults(["write", "com.apple.finder", "CreateDesktop", "-bool", shown ? "true" : "false"])
+    }
+
+    private static func restartFinder() {
+        SystemBridge.shared.killall("Finder")
+    }
+
+    private static func readAppleScriptBool(_ source: String) -> Bool {
+        guard let script = NSAppleScript(source: source) else { return false }
+        var error: NSDictionary?
+        let result = script.executeAndReturnError(&error)
+        if error != nil { return false }
+        return result.booleanValue
+    }
+
+    @discardableResult
+    static func runAppleScript(_ source: String) -> Bool {
+        guard let script = NSAppleScript(source: source) else { return false }
+        var error: NSDictionary?
+        script.executeAndReturnError(&error)
+        if let error = error {
+            print("[SystemUI] AppleScript error: \(error)")
+            return false
+        }
+        return true
+    }
+}
