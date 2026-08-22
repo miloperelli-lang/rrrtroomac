@@ -269,7 +269,7 @@ struct DockSettingsTab: View {
                         }
                         .pickerStyle(.segmented)
                         .frame(width: 200)
-                        .onChange(of: settings.macos6UseDock) { _, _ in
+                        .onChange(of: settings.macos6UseDock) { _ in
                             guard settings.dockEnabled,
                                   ThemeManager.shared.activeTheme?.baseConfig.name == "Mac OS 6 classic" else { return }
                             ThemeManager.shared.setActiveTheme(name: "Mac OS 6 classic",
@@ -285,7 +285,7 @@ struct DockSettingsTab: View {
                         }
                         .pickerStyle(.segmented)
                         .frame(width: 200)
-                        .onChange(of: settings.macos9UseDock) { _, _ in
+                        .onChange(of: settings.macos9UseDock) { _ in
                             guard settings.dockEnabled,
                                   ThemeManager.shared.activeTheme?.baseConfig.name == "Mac OS 9.2 Classic" else { return }
                             ThemeManager.shared.setActiveTheme(name: "Mac OS 9.2 Classic",
@@ -301,7 +301,7 @@ struct DockSettingsTab: View {
                         }
                         .pickerStyle(.segmented)
                         .frame(width: 200)
-                        .onChange(of: settings.beosUseDock) { _, _ in
+                        .onChange(of: settings.beosUseDock) { _ in
                             guard settings.dockEnabled,
                                   ThemeManager.shared.activeTheme?.baseConfig.name == "BeOS" else { return }
                             ThemeManager.shared.setActiveTheme(name: "BeOS",
@@ -318,7 +318,7 @@ struct DockSettingsTab: View {
                         }
                         .pickerStyle(.menu)
                         .frame(width: 200)
-                        .onChange(of: settings.win98Scheme) { _, _ in
+                        .onChange(of: settings.win98Scheme) { _ in
                             guard settings.dockEnabled,
                                   ThemeManager.shared.activeTheme?.baseConfig.name == "Windows 98" else { return }
                             ThemeManager.shared.setActiveTheme(name: "Windows 98",
@@ -332,7 +332,7 @@ struct DockSettingsTab: View {
                             .toggleStyle(.switch)
                             .tint(.rmAccent)
                             .labelsHidden()
-                            .onChange(of: settings.themeApplySystemTweaks) { _, on in
+                            .onChange(of: settings.themeApplySystemTweaks) { on in
                                 guard let theme = ThemeManager.shared.activeTheme else { return }
                                 let cfg = theme.config
                                 if on {
@@ -460,7 +460,7 @@ struct DockSettingsTab: View {
                         .toggleStyle(.switch)
                         .tint(.rmAccent)
                         .labelsHidden()
-                        .onChange(of: settings.themeTerminalProfile) { _, on in
+                        .onChange(of: settings.themeTerminalProfile) { on in
                             if on, settings.dockEnabled, let cfg = ThemeManager.shared.activeTheme?.config {
                                 TerminalThemer.apply(forThemeNamed: cfg.name)
                             } else if !on {
@@ -473,7 +473,7 @@ struct DockSettingsTab: View {
                         .toggleStyle(.switch)
                         .tint(.rmAccent)
                         .labelsHidden()
-                        .onChange(of: settings.themeAdaptAppearance) { _, on in
+                        .onChange(of: settings.themeAdaptAppearance) { on in
                             if on, settings.dockEnabled, let cfg = ThemeManager.shared.activeTheme?.config {
                                 AppearanceAdapter.apply(for: cfg)
                             } else if !on {
@@ -486,7 +486,7 @@ struct DockSettingsTab: View {
                         .toggleStyle(.switch)
                         .tint(.rmAccent)
                         .labelsHidden()
-                        .onChange(of: settings.themeAdaptCursor) { _, on in
+                        .onChange(of: settings.themeAdaptCursor) { on in
                             if on, settings.dockEnabled, let cfg = ThemeManager.shared.activeTheme?.config {
                                 CursorThemeManager.shared.apply(for: cfg)
                             } else if !on {
@@ -509,7 +509,7 @@ struct DockSettingsTab: View {
                         .pickerStyle(.segmented)
                         .labelsHidden()
                         .frame(width: 180)
-                        .onChange(of: settings.xpCursorSize) { _, _ in
+                        .onChange(of: settings.xpCursorSize) { _ in
                             if settings.themeAdaptCursor, settings.dockEnabled,
                                let cfg = ThemeManager.shared.activeTheme?.config, cfg.name == "Windows XP" {
                                 CursorThemeManager.shared.apply(for: cfg)

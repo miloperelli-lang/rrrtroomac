@@ -522,7 +522,7 @@ struct LauncherView: View {
             Spacer()
             Toggle("", isOn: $settings.dockOnly)
                 .labelsHidden().toggleStyle(.switch).controlSize(.small).tint(switchGreen)
-                .onChange(of: settings.dockOnly) { _, _ in
+                .onChange(of: settings.dockOnly) { _ in
                     AppDelegate.shared?.refreshDockOnlyScope()
                 }
         }

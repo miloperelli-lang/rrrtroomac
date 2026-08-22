@@ -50,7 +50,7 @@ struct TVSettingsTab: View {
                                 }
                             }
                             .labelsHidden().frame(width: 260)
-                            .onChange(of: settings.tvTubeBezel) { _, file in
+                            .onChange(of: settings.tvTubeBezel) { file in
                                 guard let bezel = BezelStore.shared.bezel(named: file),
                                       !BezelStore.shared.isDownloaded(bezel) else {
                                     TubeModeController.shared.refreshAppearance(); return
@@ -79,7 +79,7 @@ struct TVSettingsTab: View {
                                 }
                             }
                             .labelsHidden().frame(width: 260)
-                            .onChange(of: settings.tvTubePreset) { _, _ in
+                            .onChange(of: settings.tvTubePreset) { _ in
                                 TubeModeController.shared.refreshAppearance()
                             }
                         }
