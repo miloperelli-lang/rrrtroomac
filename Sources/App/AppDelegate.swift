@@ -1856,11 +1856,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        overlayStartTask = Task { [weak self] in
-            guard let self = self else { return }
-            do {
-                let controller = try await OverlayWindowController.create(mode: effectiveMode)
-
+        let taskMode = effectiveMode let taskPresetName = presetName overlayStartTask = Task { [weak self] in guard let self = self else { return } do { let controller = try await OverlayWindowController.create(mode: taskMode)
                 // Check cancellation before committing
                 guard !Task.isCancelled else {
                     await MainActor.run { controller.stop() }
@@ -1869,7 +1865,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
                 controller.intensity = self.currentIntensity
                 controller.vignetteIntensity = self.currentVignetteIntensity
-                try await controller.start(presetName: presetName)
+                try await controller.start(presetName: taskPresetName)
 
                 // Apply bloom settings from preferences
                 let bloomSettings = AppSettings.shared
