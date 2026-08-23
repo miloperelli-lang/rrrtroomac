@@ -242,9 +242,10 @@ final class OverlayWindowController: NSObject, MTKViewDelegate {
                         captureManagers.append(manager)
                         let viewID = ObjectIdentifier(metalView)
                         manager.onNewFrame = { [weak self] texture in
-                            self?.textureLock.withLock {
-                                self?.viewTextures[viewID] = texture
-                                self?.viewDirtyFlags[viewID] = true
+                            guard let self = self else { return }
+                            self.textureLock.withLock {
+                                self.viewTextures[viewID] = texture
+                                self.viewDirtyFlags[viewID] = true
                             }
                         }
                         manager.onFirstFrame = { [weak self] in
@@ -270,9 +271,10 @@ final class OverlayWindowController: NSObject, MTKViewDelegate {
 
                 let viewID = ObjectIdentifier(metalView)
                 manager.onNewFrame = { [weak self] texture in
-                    self?.textureLock.withLock {
-                        self?.viewTextures[viewID] = texture
-                        self?.viewDirtyFlags[viewID] = true
+                    guard let self = self else { return }
+                    self.textureLock.withLock {
+                        self.viewTextures[viewID] = texture
+                        self.viewDirtyFlags[viewID] = true
                     }
                 }
                 manager.onFirstFrame = { [weak self] in
@@ -364,9 +366,10 @@ final class OverlayWindowController: NSObject, MTKViewDelegate {
     private func setupSingleStreamCallbacks(manager: ScreenCaptureManager, metalView: MTKView, captureFPS: Int, hideSystemUI: Bool = true) {
         let viewID = ObjectIdentifier(metalView)
         manager.onNewFrame = { [weak self] texture in
-            self?.textureLock.withLock {
-                self?.viewTextures[viewID] = texture
-                self?.viewDirtyFlags[viewID] = true
+            guard let self = self else { return }
+            self.textureLock.withLock {
+                self.viewTextures[viewID] = texture
+                self.viewDirtyFlags[viewID] = true
             }
         }
         manager.onFirstFrame = { [weak self] in
