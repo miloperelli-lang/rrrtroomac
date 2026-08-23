@@ -540,10 +540,10 @@ struct CameraTab: View {
         .onAppear { cameras = VirtualCameraManager.availableCameras() }
         // Continuity Camera (iPhone) and USB webcams connect on-demand; refresh the
         // source list live so a device that wakes while Settings is open shows up.
-        .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasConnectedNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name.AVCaptureDeviceWasConnected)) { _ in
             cameras = VirtualCameraManager.availableCameras()
         }
-        .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasDisconnectedNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name.AVCaptureDeviceWasDisconnected)) { _ in
             cameras = VirtualCameraManager.availableCameras()
             // If the selected source was just unplugged, fall back to Automatic so the
             // picker and the actual capture source don't diverge (changeSource also
