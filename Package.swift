@@ -28,6 +28,14 @@ let package = Package(
                 .copy("../Resources/Savers"),
                 .copy("../Resources/Chrome")
             ],
+            swiftSettings: [
+                // The original code predates Swift's strict concurrency checking and has
+                // no Sendable annotations. Newer toolchains (as used by the CI runner)
+                // default to stricter checks and turn many previously-fine patterns
+                // (e.g. capturing a 'var' in a Timer/Task closure) into hard errors.
+                // "minimal" restores the old, permissive Swift 5 behavior.
+                .unsafeFlags(["-strict-concurrency=minimal"])
+            ],
             linkerSettings: [
                 .linkedFramework("Metal"),
                 .linkedFramework("MetalKit"),
@@ -48,6 +56,9 @@ let package = Package(
         .executableTarget(
             name: "RetroMacCameraExtension",
             path: "Sources/CameraExtension",
+            swiftSettings: [
+                .unsafeFlags(["-strict-concurrency=minimal"])
+            ],
             linkerSettings: [
                 .linkedFramework("CoreMediaIO"),
                 .linkedFramework("CoreMedia"),
