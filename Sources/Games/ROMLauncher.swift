@@ -98,6 +98,8 @@ final class ROMLauncher {
             }
 
             // Find emulator window via ScreenCaptureKit
+            let capturedSelf = self
+            let capturedAttempts = attempts
             Task {
                 do {
                     let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
@@ -111,10 +113,10 @@ final class ROMLauncher {
                     // Found the emulator window — start overlay
                     await MainActor.run {
                         timer.invalidate()
-                        self?.pollTimer = nil
+                        capturedSelf?.pollTimer = nil
 
                         let appName = scWindow.owningApplication?.applicationName ?? bundleID
-                        print("[ROMLauncher] Found \(appName) window (attempt \(attempts)) — starting shader: \(presetID)")
+                        print("[ROMLauncher] Found \(appName) window (attempt \(capturedAttempts)) — starting shader: \(presetID)")
 
                         guard let appDel = NSApp.delegate as? AppDelegate else { return }
 
@@ -136,7 +138,7 @@ final class ROMLauncher {
                             }
 
                             // Watch for emulator close to restore previous overlay state
-                            self?.watchEmulatorWindow(bundleID: bundleID)
+                            capturedSelf?.watchEmulatorWindow(bundleID: bundleID)
                         }
                     }
                 } catch {
