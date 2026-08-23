@@ -1856,7 +1856,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        let taskMode = effectiveMode; let taskPresetName = presetName; overlayStartTask = Task { [weak self] in guard let self = self else { return } do { let controller = try await OverlayWindowController.create(mode: taskMode)
+        let taskMode = effectiveMode; let taskPresetName = presetName; overlayStartTask = Task { [weak self] in guard let self = self else { return }; do { let controller = try await OverlayWindowController.create(mode: taskMode)
                 // Check cancellation before committing
                 guard !Task.isCancelled else {
                     await MainActor.run { controller.stop() }
